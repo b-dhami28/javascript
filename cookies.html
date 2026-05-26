@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body bgcolor="#ffffff" text="000000" onload="loadCookies()">
+    <form action="" method="post" name="form1">
+        <label for="">Enter your name:</label>
+        <input type="text" name="textfield" id="">
+
+        &nbsp;
+
+        <input type="button" value="Save to Cookie" name="Button" onclick="saveIt()">
+    </form>
+    <script>
+        function saveIt()
+        {
+            var getval = document.form1.textfield.value;
+            var mydate=new Date();
+            mydate.setDate(mydate.getDate()+365);
+            document.cookie="Names="+getval+";expires="+mydate.toUTCString();
+        }
+        function loadCookies(){
+            var getval;
+            if(document.cookie!=""){
+                var getval = document.cookie;
+                var ulimit = 6;
+                var llimit = getval.indexOf(";",ulimit);
+                if(llimit==-1) llimit=getval.length;
+                getval = getval.substring(ulimit,llimit);
+                alert("The name stored in cookie is:"+getval);
+            }
+        }
+    </script>
+</body>
+</html>

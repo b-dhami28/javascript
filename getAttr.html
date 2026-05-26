@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="https://www.harvard.edu/" id="HC">harvard College</a><br>
+    <button onclick="getAttr()">Click to see the value of href Attribute</button>
+    <p id="attrValue"></p>
+
+    <script>
+        function getAttr(){
+            var myAttr = document.getElementById("HC").getAttribute("href");
+            document.getElementById('attrValue').innerHTML = myAttr;
+        }
+    </script>
+</body>
+</html>

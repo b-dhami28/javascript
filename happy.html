@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: black;">
+    <div style="width: 60%; height: 500px; border: 1px solid white; display: flex; flex-direction: column; justify-content: center; align-items: center; margin: 0 auto; margin-top: 75px;">
+        <span style="color: white; margin: 0 auto;">Enter your Balance in your bank account:</span>
+        <input type="number" id="myMoney" placeholder="Enter your Balance" style="height: 35px; margin: 0 auto; width: 255px; margin-top: 25px;">
+        <button onclick="getMoney()" style="height: 35px; margin: 0 auto; margin-top: 20px; width: 95px;">Send</button>
+        <p id="result" style="color: white;"></p>
+        <script>
+            function getMoney(){
+                const money = Number(document.getElementById("myMoney").value);
+                if (money>10000000)
+                {
+                    var happiness = true;
+                    document.getElementById("result").textContent = "Your happiness is " +happiness;
+                }
+                else{
+                    var happiness = false;
+                    document.getElementById("result").textContent = "Your happiness is " +happiness;
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

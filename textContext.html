@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p id="myText">    This content has extra      spacing      as well as as <strong>Strong text</strong></p>
+    <button onClick="getInnerText()">Get Inner Text</button>
+
+    <script>
+        function getInnerText(){
+            document.write("<pre>"+document.getElementById("myText").textContent+"</pre>");
+        }
+    </script>
+</body>
+</html>

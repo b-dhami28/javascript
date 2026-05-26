@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="">
+        Name: <input type="text" name="fullname"><br>
+    </form>
+    <form action="">
+        Contact: <input type="number" name="contact"><br>
+    </form>
+    <button onclick="countForms()">Number of form</button>
+    <p id="numFrms"></p>
+    <script>
+        function countForms()
+        {
+            var len = document.forms.length;
+            document.getElementById("numFrms").innerHTML = len;
+        }
+    </script>
+</body>
+</html>

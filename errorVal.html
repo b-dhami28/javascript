@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        window.onerror = function(Message, URL, lineNumber){
+        document.write("Message:"+Message+"<br>");
+        document.write("URL:"+URL+"<br>");
+        document.write("Line Number:"+lineNumber+"<br>");
+        }
+    </script>
+</head>
+<body>
+    <form action="">
+        <input type="button" value="Click to find the Error..." onclick="printMe()">
+    </form>
+</body>
+</html>

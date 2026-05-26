@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tilted Reflection</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: black;
+      }
+
+      /* Wrapper needed */
+      .canvas-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      /* Original Canvas */
+      #myFirstCanvas {
+        border-radius: 18px;
+        filter: brightness(135%);
+      }
+
+      /* Reflection */
+      .canvas-wrapper::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        height: 100%;
+
+        background: inherit;
+
+        /* Copy canvas using element reference */
+        background: url("");
+      }
+
+      /* Better way: duplicate using JS */
+    </style>
+  </head>
+  <body>
+    <div class="canvas-wrapper">
+      <canvas id="myFirstCanvas" width="200" height="200"></canvas>
+    </div>
+
+    <script>
+      var canvas = document.getElementById("myFirstCanvas");
+      var ctx = canvas.getContext("2d");
+
+      var gradient = ctx.createLinearGradient(0, 0, 200, 0);
+      gradient.addColorStop(0, "pink");
+      gradient.addColorStop(1, "cyan");
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 200, 200);
+
+      /* Create reflection */
+      const wrapper = document.querySelector(".canvas-wrapper");
+
+      const reflection = document.createElement("canvas");
+      reflection.width = canvas.width;
+      reflection.height = canvas.height;
+
+      const rctx = reflection.getContext("2d");
+      rctx.drawImage(canvas, 0, 0);
+
+      /* Flip vertically */
+      rctx.translate(0, canvas.height);
+      rctx.scale(1, -1);
+      rctx.drawImage(canvas, 0, 0);
+
+      reflection.style.position = "absolute";
+      reflection.style.top = canvas.height + "px";
+      reflection.style.left = "0";
+      reflection.style.borderRadius = "18px";
+      reflection.style.opacity = "0.5";
+
+      /* 🔥 Tilt 45deg */
+      reflection.style.transform = "rotate(250deg)";
+      reflection.style.transformOrigin = "top left";
+
+      wrapper.appendChild(reflection);
+    </script>
+  </body>
+</html>

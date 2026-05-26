@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="" id="personalInfo">
+        Name <input type="text" name="fullname"><br>
+        Email <input type="email" name="email">
+    </form>
+    <form action="" id="academicInfo">
+        Program <input type="text" name="program"><br>
+        Semester <input type="number" name="semester">
+    </form>
+    <button onclick="getID()">ID of first form</button>
+    <p id="myID"></p>
+    <script>
+        function getID()
+        {
+            var formID = document.forms[0].id;
+            document.getElementById("myID").innerHTML = formID;
+        }
+    </script>
+</body>
+</html>

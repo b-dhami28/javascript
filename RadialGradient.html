@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="myFirstCanvas" width="200" height="100"></canvas>
+    <script>
+        var myCanvas = document.getElementById("myFirstCanvas");
+        var canvasContext = myCanvas.getContext("2d");
+
+        var gradient = canvasContext.createRadialGradient(80,60,10,96,68,90);
+        gradient.addColorStop(0,"green");
+        gradient.addColorStop(1,"yellow");
+        canvasContext.fillStyle = gradient;
+        canvasContext.fillRect(6,4,160,94);
+    </script>
+</body>
+</html>

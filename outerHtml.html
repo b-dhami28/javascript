@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>THis is first header</h2>
+    <button onclick="changeHeader()">Change Header content</button>
+    <script>
+        function changeHeader(){
+            var selectTag = document.getElementsByTagName("h2")[0];
+
+            selectTag.outerHTML="<h3>This is new and smaller header</h3>";
+        }
+    </script>
+</body>
+</html>

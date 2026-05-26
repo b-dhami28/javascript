@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    Enter the age:
+    <input type="text" name="" id="txtAge" />
+    <button type="button" onclick="checkNumber()">Check Number</button>
+    <span id="msg" style="color: red"></span>
+
+    <script>
+      function checkNumber() {
+        const message = document.getElementById("msg");
+        message.innerHTML = "";
+        let content = document.getElementById("txtAge").value;
+        try {
+          if (content == "") throw "<p>No value entered.</p>";
+          else if (isNaN(content))
+            throw "<p>Entered value is not a number.</p>";
+          else if (content < 18) throw "<p>Not eligible to vote.</p>";
+          else if (content > 119)
+            throw "<p>Age value too high. Please recheck</p>";
+          else throw "<p>Elligible to vote</p>";
+        } catch (error) {
+          message.innerHTML = error;
+        }
+      }
+    </script>
+  </body>
+</html>

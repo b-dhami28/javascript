@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="txtName">
+    <button type="button" onclick="setFocus()">Set focus to textbox</button>
+    <button type="button" onclick="removeFocus">Remove focus form textbox</button>
+    <script>
+        function setFocus(){
+            document.getElementById("txtName").focus();
+        }
+        function removeFocus(){
+            document.getElementById("txtName").blur();
+        }
+    </script>
+</body>
+</html>

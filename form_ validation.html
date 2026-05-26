@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+      }
+      body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      form{
+        margin-top: 5%;
+        border: 1px solid black;
+        border-radius: 15px;
+        padding: 25px;
+        width: 600px;
+        background-color: lightblue;
+      }
+      table{
+        border-collapse: separate;
+        border-spacing: 20px;
+      }
+      input[type="text"], input[type="email"],input[type="tel"]{
+        width: 210%;
+        height: 42px;
+        font-size: 18px;
+      }
+      input[type="radio"]{
+        width: 20px;
+        height: 20px;
+      }
+      textarea{
+        font-size: 18px;
+        width: 310px;
+        height: 150px;
+      }
+      input[type="submit"]{
+        width: 180px;
+        height: 45px;
+      }
+    </style>
+    <script>
+      function validate() {
+        var email = document.myForm.txtEmail.value;
+        if (document.myForm.txtFirstName.value == "") {
+          alert("The first name is empty.");
+          document.myForm.txtFirstName.focus();
+          return false;
+        } else if (document.myForm.txtLastName.value == "") {
+          alert("The last name is empty.");
+          document.myForm.txtLastName.focus();
+          return false;
+        } else if (
+          document.myForm.optGender[0].checked == false &&
+          document.myForm.optGender[1].checked == false
+        ) {
+          alert("Gender is not chosen.");
+          return false;
+        } else if (document.myForm.txtPhone.value == "") {
+          alert("The phone number field is empty");
+          document.myform.txtPhone.focus();
+          return false;
+        } else if (isNaN(document.myForm.txtPhone.value)) {
+          alert("Please enter the valid numbers.");
+          document.myForm.txtPhone.focus();
+          return false;
+        } else if (document.myForm.txtEmail.value == "") {
+          alert("The email field is empty.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } else if (email.indexOf("@") == -1) {
+          alert("The email is invalid; @ is not present.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } else if (email.indexOf(".") == -1) {
+          alert("The email is invalid; dot(.) is not presented.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } else if (email.charAt(0) == "@" || email.charAt(0) == ".") {
+          alert("The email is invalid; @ and . can't come at the begining.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } else if (
+          email.charAt(email.length - 1) == "@" || email.charAt(email.length - 1) == ".") 
+        {
+          alert("The email is invalid; @ and . can't come at the end");
+          document.myForm.txtEmail.focus();
+          return false;
+        } 
+        else if (email.indexOf("@") == email.indexOf(".") - 1) {
+          alert("The email is invalid; @ and . can't come together.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } 
+        else if (email.indexOf(".") == email.indexOf("@") - 1) 
+        {
+          alert("The email is invalid; @ and . can't come together.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } 
+        else if (email.indexOf("@") != email.lastIndexOf("@")) 
+        {
+          alert("The email is invalid; two @ can't come.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } 
+        else if (email.indexOf(".") == email.lastIndexOf(".") - 1) 
+        {
+          alert("The email is invalid; two dots(.) can't come together.");
+          document.myForm.txtEmail.focus();
+          return false;
+        } 
+        else if (document.myForm.txtcomment.value == "") 
+        {
+          alert("The comment field is empty.");
+          document.myForm.txtcomment.focus();
+          return false;
+        } 
+        else if (document.myForm.txtcomment.value.length < 50) 
+        {
+          alert("The comment must be at least 50 characters.");
+          document.myForm.txtcomment.focus();
+          return false;
+        } 
+        else if (document.myForm.txtcomment.value.length > 50) 
+        {
+          alert("The comment should not be more than 150 characters.");
+          document.myForm.txtcomment.focus();
+          return false;
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <form action="" name="myForm">
+      <table>
+        <tr id="tab">
+          <td>First name:</td>
+          <td><input type="text" name="txtFirstName" id=""></td>
+        </tr>
+        <tr>
+          <td>Last name:</td>
+          <td><input type="text" name="txtLastName" id="" /></td>
+        </tr>
+        <tr>
+          <td>Gender:</td>
+          <td><input type="radio" name="optGender" id="" /> Male</td>
+          <td><input type="radio" name="optGender" id="" /> Female</td>
+        </tr>
+        <tr>
+          <td>Phone no:</td>
+          <td><input type="tel" name="txtPhone" id="" /></td>
+        </tr>
+        <tr>
+          <td>Email:</td>
+          <td><input type="email" name="txtEmail" id="" /></td>
+        </tr>
+        <tr>
+          <td style="vertical-align: top;">Comments:</td>
+          <td colspan="10">
+          <textarea name="txtcomment" id=""></textarea>
+          </td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="submit" value="Submit" onclick="return(validate())" />
+          </td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>

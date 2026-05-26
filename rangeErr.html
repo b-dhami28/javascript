@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <span id="test">
+        <script>
+            let number = 1;
+            try{
+                number.toPrecision(500);
+                /*You cannot set number of significant digits of a number to 500*/
+            }
+            catch(error){
+                document.getElementById("test").innerHTML=error.name;
+            }
+        </script>
+    </span>
+</body>
+</html>
